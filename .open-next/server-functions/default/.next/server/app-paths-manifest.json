@@ -1,0 +1,13 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/enroll/route": "app/api/enroll/route.js",
+  "/api/instructors/route": "app/api/instructors/route.js",
+  "/api/programs/route": "app/api/programs/route.js",
+  "/api/studio/route": "app/api/studio/route.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/instructors/page": "app/instructors/page.js",
+  "/page": "app/page.js",
+  "/programs/page": "app/programs/page.js",
+  "/studio/page": "app/studio/page.js"
+}

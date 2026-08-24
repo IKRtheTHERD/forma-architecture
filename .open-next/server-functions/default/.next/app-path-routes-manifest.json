@@ -1,0 +1,13 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/enroll/route": "/api/enroll",
+  "/api/instructors/route": "/api/instructors",
+  "/api/programs/route": "/api/programs",
+  "/api/studio/route": "/api/studio",
+  "/favicon.ico/route": "/favicon.ico",
+  "/instructors/page": "/instructors",
+  "/page": "/",
+  "/programs/page": "/programs",
+  "/studio/page": "/studio"
+}
