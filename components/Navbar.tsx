@@ -42,7 +42,7 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col">
               <span className="text-xl font-extrabold tracking-tighter uppercase font-sans text-[#1A1A1A] group-hover:text-[#C1440E] transition-colors">
-                FORMA<span className="text-[#C1440E]">//</span>ARCHITECTURE
+                FORMA<span className="text-[#C1440E]">::</span>ARCHITECTURE
               </span>
               <span className="text-[9px] font-mono-tech text-[#5A5A5A] uppercase tracking-widest">
                 ADVANCED ONLINE STUDIO

@@ -1,7 +1,7 @@
 import React from 'react';
 import { getInstructors } from '@/lib/db';
 import InstructorCard from '@/components/InstructorCard';
-import { Compass, Award, BookOpen, Layers } from 'lucide-react';
+import { Compass } from 'lucide-react';
 
 export const revalidate = 0;
 
@@ -20,7 +20,7 @@ export default async function InstructorsPage() {
           FACULTY & PRITZKER FELLOWS
         </h1>
         <p className="max-w-3xl text-sm sm:text-base text-[#5A5A5A] mt-3 font-sans leading-relaxed">
-          Our studio master instructors are practicing architects, Pritzker Prize laureates, and pioneering bio-synthetic researchers. Click "Blueprint Overlay" on any instructor card to inspect their structural research vector.
+          Our studio master instructors are practicing architects, Pritzker Prize laureates, and pioneering bio-synthetic researchers. Click &quot;Blueprint Overlay&quot; on any instructor card to inspect their structural research vector.
         </p>
       </div>
 

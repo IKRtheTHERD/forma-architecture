@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
+import Link from 'next/link';
 import { Program } from '@/lib/db';
-import { Clock, DollarSign, Award, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { Clock, DollarSign, ArrowUpRight, CheckCircle2, FileText } from 'lucide-react';
 
 interface ProgramCardProps {
   program: Program;
@@ -14,7 +14,7 @@ export default function ProgramCard({ program, onApply }: ProgramCardProps) {
   return (
     <div className="group relative bg-[#F5F4F0] border-2 border-[#1A1A1A] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-[#C1440E] hover:shadow-xl">
       {/* Top Banner Image with Blueprint Hover Overlay */}
-      <div className="relative h-48 w-full bg-[#1A1A1A] overflow-hidden">
+      <Link href={`/programs/${program.slug}`} className="relative h-48 w-full bg-[#1A1A1A] overflow-hidden block">
         <img
           src={program.bg_image_url}
           alt={program.title}
@@ -40,14 +40,16 @@ export default function ProgramCard({ program, onApply }: ProgramCardProps) {
         <div className="absolute bottom-3 left-3 font-mono-tech text-[10px] text-white bg-[#C1440E] px-2 py-0.5 font-bold">
           {program.level} ({program.credits} CPD CREDITS)
         </div>
-      </div>
+      </Link>
 
       {/* Content Section */}
       <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
         <div>
-          <h3 className="text-lg font-extrabold text-[#1A1A1A] uppercase tracking-tight group-hover:text-[#C1440E] transition-colors leading-snug">
-            {program.title}
-          </h3>
+          <Link href={`/programs/${program.slug}`}>
+            <h3 className="text-lg font-extrabold text-[#1A1A1A] uppercase tracking-tight group-hover:text-[#C1440E] transition-colors leading-snug">
+              {program.title}
+            </h3>
+          </Link>
           <p className="mt-2 text-xs text-[#5A5A5A] leading-relaxed line-clamp-3">
             {program.description}
           </p>
@@ -82,14 +84,23 @@ export default function ProgramCard({ program, onApply }: ProgramCardProps) {
           ))}
         </div>
 
-        {/* Action Button */}
-        <button
-          onClick={() => onApply(program)}
-          className="w-full mt-4 py-3 bg-[#1A1A1A] text-[#F5F4F0] font-mono-tech text-xs uppercase font-bold tracking-wider hover:bg-[#C1440E] transition-all flex items-center justify-center gap-2 border border-[#1A1A1A]"
-        >
-          <span>APPLY FOR THIS STUDIO</span>
-          <ArrowUpRight className="w-4 h-4" />
-        </button>
+        {/* Action Buttons: View Details & Apply */}
+        <div className="pt-2 grid grid-cols-2 gap-2">
+          <Link
+            href={`/programs/${program.slug}`}
+            className="py-3 bg-[#EBEBEB] text-[#1A1A1A] font-mono-tech text-[11px] uppercase font-bold tracking-wider hover:bg-[#1A1A1A] hover:text-[#F5F4F0] transition-all flex items-center justify-center gap-1.5 border border-[#1A1A1A]"
+          >
+            <FileText className="w-3.5 h-3.5 text-[#C1440E]" />
+            <span>SYLLABUS</span>
+          </Link>
+          <button
+            onClick={() => onApply(program)}
+            className="py-3 bg-[#C1440E] text-white font-mono-tech text-[11px] uppercase font-bold tracking-wider hover:bg-[#1A1A1A] transition-all flex items-center justify-center gap-1 border border-[#C1440E]"
+          >
+            <span>APPLY</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
     </div>
   );

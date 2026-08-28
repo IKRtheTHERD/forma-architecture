@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { Layers, Compass, Maximize2, RefreshCw } from 'lucide-react';
+import React, { useState } from 'react';
+import { Compass, RefreshCw } from 'lucide-react';
 
 export default function BlueprintLineAnimation() {
   const [activeLayer, setActiveLayer] = useState<'structural' | 'facade' | 'vector'>('structural');
@@ -14,9 +14,10 @@ export default function BlueprintLineAnimation() {
     setTimeout(() => setIsDrawing(false), 1200);
   };
 
-  useEffect(() => {
+  const handleLayerChange = (layer: 'structural' | 'facade' | 'vector') => {
+    setActiveLayer(layer);
     triggerRedraw();
-  }, [activeLayer]);
+  };
 
   return (
     <div className="relative w-full bg-[#0F172A] border-2 border-[#1A1A1A] p-6 text-[#F5F4F0] font-sans shadow-2xl rounded-sm">
@@ -33,7 +34,7 @@ export default function BlueprintLineAnimation() {
         {/* Layer Toggles */}
         <div className="flex items-center gap-2">
           <button
-            onClick={() => setActiveLayer('structural')}
+            onClick={() => handleLayerChange('structural')}
             className={`px-3 py-1 text-[11px] border transition-all ${
               activeLayer === 'structural'
                 ? 'bg-[#C1440E] text-white border-[#C1440E]'
@@ -43,7 +44,7 @@ export default function BlueprintLineAnimation() {
             01_Structural Grid
           </button>
           <button
-            onClick={() => setActiveLayer('facade')}
+            onClick={() => handleLayerChange('facade')}
             className={`px-3 py-1 text-[11px] border transition-all ${
               activeLayer === 'facade'
                 ? 'bg-[#4A6FA5] text-white border-[#4A6FA5]'
@@ -53,7 +54,7 @@ export default function BlueprintLineAnimation() {
             02_Facade Enclosure
           </button>
           <button
-            onClick={() => setActiveLayer('vector')}
+            onClick={() => handleLayerChange('vector')}
             className={`px-3 py-1 text-[11px] border transition-all ${
               activeLayer === 'vector'
                 ? 'bg-[#E2E8F0] text-[#0F172A] border-[#E2E8F0] font-bold'
