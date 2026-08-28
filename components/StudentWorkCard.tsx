@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { StudentWork } from '@/lib/db';
-import { Award, Code, MapPin, MessageSquareQuote } from 'lucide-react';
+import { MapPin, MessageSquareQuote } from 'lucide-react';
 
 interface StudentWorkCardProps {
   work: StudentWork;
@@ -48,7 +48,7 @@ export default function StudentWorkCard({ work }: StudentWorkCardProps) {
             Pritzker Jury Critique:
           </span>
           <p className="text-xs text-[#1A1A1A] italic leading-relaxed">
-            "{work.critique_notes}"
+            &quot;{work.critique_notes}&quot;
           </p>
         </div>
 

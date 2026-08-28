@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -16,14 +16,14 @@ export default function Footer() {
                 <Compass className="w-5 h-5" />
               </div>
               <span className="text-lg font-bold tracking-tight text-white font-mono-tech">
-                FORMA<span className="text-[#C1440E]">//</span>ACADEMY
+                FORMA<span className="text-[#C1440E]">::</span>ACADEMY
               </span>
             </div>
             <p className="text-xs text-gray-400 leading-relaxed font-mono-tech">
               Architecture is an argument. Make yours. Advanced computational studio coursework, Pritzker laureate critiques, and structural synthesis for practicing architects.
             </p>
             <div className="text-[10px] font-mono-tech text-[#C1440E]">
-              LAT: 51.5074Â° N, LON: 0.1278Â° W
+              LAT: 51.5074° N, LON: 0.1278° W
             </div>
           </div>
 
@@ -91,10 +91,10 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-gray-400 font-mono-tech text-[10px] gap-4">
           <div className="flex flex-col sm:flex-row items-center gap-4">
-            <span>Â© 2025 SimaVision x Ibrahim. All rights reserved.</span>
-            <span className="hidden sm:inline text-[#C1440E]">//</span>
+            <span>© 2025 SimaVision x Ibrahim. All rights reserved.</span>
+            <span className="hidden sm:inline text-[#C1440E] font-bold">::</span>
             <span>Sulaymaniyah, Kurdistan</span>
-            <span className="hidden sm:inline text-[#C1440E]">//</span>
+            <span className="hidden sm:inline text-[#C1440E] font-bold">::</span>
             <a href="mailto:IBR.KR@outlook.com" className="hover:text-[#C1440E] transition-colors">
               IBR.KR@outlook.com
             </a>
@@ -108,5 +108,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-

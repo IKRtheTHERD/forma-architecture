@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { X, CheckCircle, AlertCircle, Send, ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, CheckCircle, AlertCircle, ArrowRight } from 'lucide-react';
 
 interface ApplicationModalProps {
   isOpen: boolean;
@@ -24,15 +24,15 @@ export default function ApplicationModal({
     statement: ''
   });
 
+  const [prevProgramId, setPrevProgramId] = useState(selectedProgramId);
+  if (selectedProgramId !== prevProgramId) {
+    setPrevProgramId(selectedProgramId);
+    setFormData(prev => ({ ...prev, program_id: selectedProgramId }));
+  }
+
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [enrollmentId, setEnrollmentId] = useState('');
-
-  useEffect(() => {
-    if (selectedProgramId) {
-      setFormData(prev => ({ ...prev, program_id: selectedProgramId }));
-    }
-  }, [selectedProgramId]);
 
   if (!isOpen) return null;
 
@@ -57,7 +57,7 @@ export default function ApplicationModal({
         setStatus('error');
         setErrorMessage(data.error || 'Failed to submit application');
       }
-    } catch (err) {
+    } catch (_err) {
       setStatus('error');
       setErrorMessage('Network error occurred. Please try again.');
     }
